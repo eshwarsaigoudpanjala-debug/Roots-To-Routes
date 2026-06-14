@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+/*  Light mode  */
+:root {
+  --background: #f8fdf9;
+  --foreground: #0f1a12;
+  --card:        #ffffff;
+  --card-border: #e2e8e4;
+  --muted:       #6b7280;
+  --primary:     #16a34a;
+  --primary-hover: #15803d;
+  --accent:      #f59e0b;
+  --shadow:      0 4px 24px rgba(0,0,0,0.07);
+}
+
+/*  Dark mode  */
+.dark {
+  --background: #0a0f0b;
+  --foreground: #e8f5e9;
+  --card:        #111a12;
+  --card-border: #1e2e20;
+  --muted:       #86a98a;
+  --primary:     #4ade80;
+  --primary-hover: #22c55e;
+  --accent:      #fbbf24;
+  --shadow:      0 4px 24px rgba(0,0,0,0.5);
+}
+
+/*  High contrast  */
+.high-contrast {
+  --background: #000 !important;
+  --foreground: #ffff00 !important;
+  --card:        #000 !important;
+  --card-border: #fff !important;
+  --primary:     #fff !important;
+  --accent:      #ffff00 !important;
+  font-weight: 800 !important;
+}
+.high-contrast * { color: #ffff00 !important; background-color: #000 !important; border-color: #fff !important; }
+.high-contrast button, .high-contrast a { border: 2px solid #fff !important; text-decoration: underline !important; }
+
+/*  Base  */
+body {
+  background:
+    linear-gradient(135deg, rgba(3, 20, 10, 0.88), rgba(5, 46, 22, 0.86)),
+    url('/app-background.png') center top / cover fixed no-repeat,
+    #03140a;
+  color: var(--foreground);
+  font-family: "Segoe UI", "Trebuchet MS", Arial, system-ui, -apple-system, sans-serif;
+  transition: background-color 0.3s, color 0.3s;
+  min-height: 100vh;
+}
+
+/*  Food hero background  */
+.food-bg {
+  background: rgba(3, 20, 9, 0.90);
+  backdrop-filter: blur(12px);
+}
+.dark .food-bg {
+  background: rgba(3, 20, 9, 0.92);
+}
+
+/*  Dark card styles  */
+.dark-card {
+  background-color: var(--card);
+  border-color: var(--card-border);
+  color: var(--foreground);
+}
+
+/*  Glassmorphism  */
+.glass {
+  background: rgba(255,255,255,0.10);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.18);
+}
+.dark .glass {
+  background: rgba(0,0,0,0.35);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+/*  Card hover lift  */
+.card-hover {
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+.card-hover:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 48px rgba(0,0,0,0.18);
+}
+
+/*  Animations  */
+@keyframes floatUp {
+  0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.6; }
+  50%       { transform: translateY(-18px) rotate(5deg); opacity: 1; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-8px); }
+}
+@keyframes pulse-slow {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.7; }
+}
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.animate-float      { animation: float 4s ease-in-out infinite; }
+.animate-float-slow { animation: floatUp 6s ease-in-out infinite; }
+.animate-pulse-slow { animation: pulse-slow 3s ease-in-out infinite; }
+.animate-spin-slow  { animation: spin-slow 12s linear infinite; }
+
+/*  Scrollbar  */
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: var(--background); }
+::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--primary-hover); }
+
+/*  Misc  */
+.child-text { font-size: 1.15rem; line-height: 1.8; }
+
+.app-panel {
+  background: rgba(6, 17, 8, 0.82);
+  backdrop-filter: blur(8px);
+}
+
+
+
+
